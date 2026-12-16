@@ -1,0 +1,165 @@
+/* ===== RENKLER (değişken olarak tanımladım, her yerde bunları kullanıyorum) ===== */
+:root {
+  --arka: #1c1c1e;      /* macOS koyu gri zemin */
+  --pencere: #2c2c2e;   /* pencere rengi */
+  --kutu: #3a3a3c;      /* kart rengi */
+  --yazi: #f5f5f7;      /* açık yazı */
+  --soluk: #a1a1a6;     /* ikincil yazı */
+  --mavi: #0a84ff;      /* macOS vurgu mavisi */
+}
+
+/* element seçici: tüm sayfa için temel ayarlar */
+body {
+  background: var(--arka);
+  color: var(--yazi);
+  font-family: "Inter", -apple-system, sans-serif;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* grup seçici: başlıkları aynı anda biçimlendirir */
+h1, h2, h3 { font-weight: 700; margin-bottom: 12px; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.5rem; margin-top: 30px; }
+
+a { color: var(--mavi); text-decoration: none; }
+a:hover { text-decoration: underline; } /* :hover pseudo-sınıfı */
+
+/* ===== MAC PENCERESİ ===== */
+.pencere {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: var(--pencere);
+  border: 1px solid #48484a;
+  border-radius: 12px;          /* köşeleri yuvarlat */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.pencere-bar {
+  display: flex;                /* FLEXBOX: noktalar ve başlık yan yana */
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #3a3a3c;
+}
+.nokta { width: 12px; height: 12px; border-radius: 50%; }
+.kirmizi { background: #ff5f57; }
+.sari { background: #febc2e; }
+.yesil { background: #28c840; }
+.pencere-baslik { margin: 0 auto; color: var(--soluk); font-size: 0.85rem; }
+
+/* ===== MENÜ ===== */
+header { border-bottom: 1px solid #48484a; }
+.navbar-brand { color: var(--yazi); font-weight: 700; }
+.navbar-brand:hover { color: var(--mavi); }
+.navbar-nav .nav-link { color: var(--soluk); padding: 8px 14px; border-radius: 6px; }
+.navbar-nav .nav-link:hover { color: var(--yazi); background: var(--kutu); }
+.navbar-nav .nav-link.active { color: var(--yazi); background: var(--mavi); } /* aktif sayfa */
+.navbar-toggler { background: var(--soluk); }
+
+main { padding-top: 30px; padding-bottom: 20px; }
+section { margin-bottom: 30px; }
+
+/* ===== ANA SAYFA ===== */
+#hero { /* id seçici */
+  background: linear-gradient(rgba(28,28,30,0.7), rgba(28,28,30,0.85)), url("../img/kapak.jpg") center/cover;
+  padding: 60px 30px;
+  border-radius: 10px;
+}
+.slogan { color: var(--mavi); font-size: 1.2rem; font-weight: 500; }
+
+/* GRID: kartlar 3 sütun olur */
+.kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.kart {
+  background: var(--kutu);
+  padding: 20px;
+  border: 1px solid #505052;
+  border-radius: 10px;
+}
+.kart:hover { border-color: var(--mavi); }
+.kart p { color: var(--soluk); margin: 0; } /* descendant seçici: .kart içindeki p */
+
+.saatler { background: var(--kutu); padding: 20px; border-radius: 10px; }
+.saatler > ul { list-style: none; padding: 0; margin: 0; } /* child seçici */
+
+/* ===== BUTONLAR ===== */
+.btn-mac { background: var(--mavi); color: #fff; border-radius: 8px; padding: 8px 22px; }
+.btn-mac:hover { background: #409cff; color: #fff; }
+.btn-gri { background: #636366; color: #fff; border-radius: 8px; padding: 8px 22px; }
+.btn-gri:hover { background: #7c7c80; color: #fff; }
+
+/* ===== HAKKIMIZDA / İLETİŞİM: iki kolon (Flexbox) ===== */
+.iki-kolon { display: flex; gap: 30px; align-items: flex-start; }
+.iki-kolon > * { flex: 1; }
+img { max-width: 100%; height: auto; border-radius: 10px; } /* görsel taşmasın */
+
+/* ===== TABLO ===== */
+.tablo-kutu { overflow-x: auto; }
+.fiyat-tablo { width: 100%; border-collapse: collapse; }
+.fiyat-tablo caption { color: var(--soluk); padding: 8px 0; text-align: left; }
+.fiyat-tablo th, .fiyat-tablo td { padding: 12px; border: 1px solid #505052; text-align: left; }
+.fiyat-tablo thead th { background: var(--mavi); color: #fff; }
+.fiyat-tablo tbody tr:nth-child(even) { background: #333335; }  /* satır arka planı */
+.fiyat-tablo tbody tr:hover { background: var(--kutu); }
+.fiyat-tablo td:last-child { text-align: right; }                /* fiyat sağa hizalı */
+.fiyat-tablo .kategori { background: #48484a; color: var(--mavi); }
+.fiyat-tablo tfoot td { color: var(--soluk); font-size: 0.9rem; text-align: left; }
+
+/* ===== GALERİ (Grid) ===== */
+.galeri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.galeri img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; cursor: pointer; }
+.galeri img:hover { opacity: 0.8; }
+video, iframe { max-width: 100%; border-radius: 10px; }
+video { width: 100%; }
+#buyuk-resim { border-radius: 0; }
+
+/* ===== FORM ===== */
+form { background: var(--kutu); padding: 24px; border-radius: 10px; }
+label { display: block; margin-top: 12px; font-size: 0.9rem; color: var(--soluk); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"],
+input[type="time"], input[type="number"], select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--arka);
+  color: var(--yazi);
+  border: 1px solid #636366;
+  border-radius: 6px;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--mavi); }
+fieldset { border: none; margin-top: 12px; padding: 0; }
+legend { font-size: 0.9rem; color: var(--soluk); }
+fieldset label, .onay label { display: inline; margin-left: 4px; margin-right: 14px; }
+.onay { margin: 14px 0; }
+form button { margin-top: 8px; margin-right: 8px; border: none; }
+
+.bilgi { list-style: none; padding: 0; }
+.bilgi li { padding: 4px 0; }
+.harita { width: 100%; height: 280px; border: 0; }
+
+/* ===== FOOTER ===== */
+footer {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px; background: #3a3a3c; text-align: center;
+}
+footer p { margin: 2px 0; }
+.kucuk { color: var(--soluk); font-size: 0.8rem; }
+
+#tesekkur { text-align: center; padding: 40px 0; }
+
+/* ===== RESPONSIVE (MEDYA SORGULARI) ===== */
+/* Masaüstü: 992px ve üstü */
+@media (min-width: 992px) {
+  body { padding: 40px; }
+}
+/* Mobil: 600px ve altı → her şey tek sütun */
+@media (max-width: 600px) {
+  body { padding: 8px; }
+  h1 { font-size: 1.7rem; }
+  .kartlar, .galeri { grid-template-columns: 1fr; }  /* kartlar ve galeri tek sütun */
+  .iki-kolon { flex-direction: column; }             /* yan yana yerine alt alta */
+  #hero { padding: 40px 18px; }
+}

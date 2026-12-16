@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!-- Sayfa HTML5 ile yazıldı -->
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"> <!-- Türkçe karakterler bozulmasın -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- mobil uyum için şart -->
+  <title>Teşekkürler | Kenan Erkek Kuaförü</title> <!-- her sayfaya özel başlık -->
+  <!-- Bootstrap (hazır bileşen kütüphanesi) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts: Inter yazı tipi -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Kendi CSS dosyam (Bootstrap'ten sonra, ki benim stillerim geçerli olsun) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Mac penceresi görünümü: üstte 3 renkli nokta -->
+<div class="pencere">
+  <div class="pencere-bar">
+    <span class="nokta kirmizi"></span>
+    <span class="nokta sari"></span>
+    <span class="nokta yesil"></span>
+    <span class="pencere-baslik">Kenan Erkek Kuaförü</span>
+  </div>
+
+  <header> <!-- üst kısım: logo + menü -->
+    <nav class="navbar navbar-expand-lg"> <!-- lg altında menü hamburger olur -->
+      <div class="container">
+        <a class="navbar-brand" href="index.html">✂ Kenan</a>
+        <!-- hamburger buton (Bootstrap JS ile çalışır) -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menu" aria-controls="menu" aria-label="Menüyü aç/kapat">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkimizda.html">Hakkımızda</a></li>
+          <li class="nav-item"><a class="nav-link" href="hizmetler.html">Hizmetler</a></li>
+          <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+          <li class="nav-item"><a class="nav-link active" href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tesekkur">
+      <h1>Teşekkürler!</h1>
+      <p>Randevu talebiniz bize ulaştı. Sizi en kısa sürede arayacağız.</p>
+      <a class="btn btn-mac" href="index.html">Ana sayfaya dön</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Kenan Erkek Kuaförü · Moda Cd. No:12, Kadıköy / İstanbul</p>
+    <p>
+      <a href="tel:+905550000000">0555 000 00 00</a> ·
+      <a href="mailto:info@kenankuafor.com">info@kenankuafor.com</a> ·
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </p>
+    <p class="kucuk">Görseller: Unsplash / Pexels (telifsiz). © 2026 Kenan Erkek Kuaförü – öğrenci projesi</p>
+  </footer>
+</div>
+
+<!-- Bootstrap JS (hamburger menü + galeri penceresi için) ve kendi JS dosyam -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
