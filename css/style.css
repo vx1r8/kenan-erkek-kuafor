@@ -88,6 +88,7 @@ section { margin-bottom: 30px; }
 /* ===== HAKKIMIZDA / İLETİŞİM: iki kolon (Flexbox) ===== */
 .iki-kolon { display: flex; gap: 30px; align-items: flex-start; }
 .iki-kolon > * { flex: 1; }
+.iki-kolon img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 60%; } /* dikey fotoğraf da orantılı kırpılsın */
 img { max-width: 100%; height: auto; border-radius: 10px; } /* görsel taşmasın */
 
 /* ===== TABLO ===== */
