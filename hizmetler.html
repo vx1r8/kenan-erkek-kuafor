@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- mobil uyum için şart -->
   <title>Hizmetler ve Fiyatlar | Kenan Erkek Kuaförü</title> <!-- her sayfaya özel başlık -->
   <!-- Bootstrap (hazır bileşen kütüphanesi) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
   <!-- Google Fonts: Inter yazı tipi -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
   <!-- Kendi CSS dosyam (Bootstrap'ten sonra, ki benim stillerim geçerli olsun) -->
@@ -25,7 +25,7 @@
   </div>
 
   <header> <!-- üst kısım: logo + menü -->
-    <nav class="navbar navbar-expand-lg"> <!-- lg altında menü hamburger olur -->
+    <nav class="navbar navbar-expand-lg" aria-label="Ana menü"> <!-- lg altında menü hamburger olur -->
       <div class="container">
         <a class="navbar-brand" href="index.html">✂ Kenan</a>
         <!-- hamburger buton (Bootstrap JS ile çalışır) -->
@@ -66,6 +66,7 @@
           <tr><td>Ustura ile sakal tıraşı</td><td>25 dk</td><td>300 ₺</td></tr>
           <tr><th colspan="3" class="kategori">Bakım</th></tr>
           <tr><td>Cilt bakımı</td><td>30 dk</td><td>450 ₺</td></tr>
+          <tr><th colspan="3" class="kategori">Paket</th></tr>
           <tr><td>Saç + sakal paketi</td><td>50 dk</td><td>600 ₺</td></tr>
         </tbody>
         <tfoot>
@@ -83,12 +84,13 @@
       <a href="mailto:info@kenankuafor.com">info@kenankuafor.com</a> ·
       <a href="https://www.instagram.com/aksoyerkek/" target="_blank">Instagram</a>
     </p>
+    <p class="kucuk">Görseller: dükkân fotoğrafları kendi çekimimdir; saç kesimi fotoğrafı telifsiz görsel kaynağından (Unsplash/Pexels/Pixabay) alınmıştır.</p>
     <p class="kucuk">© 2026 Kenan Erkek Kuaförü</p>
   </footer>
 </div>
 
 <!-- Bootstrap JS (hamburger menü + galeri penceresi için) ve kendi JS dosyam -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
